@@ -12,6 +12,8 @@ import { TextInput, Button, useTheme, Text } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
+import BottomNavigation from "../../navigation/BottomNavigation";
+
 const RegisterScreen = () => {
   const navigation = useNavigation();
   const theme = useTheme();
@@ -43,8 +45,42 @@ const RegisterScreen = () => {
           {/* Form Input */}
           <View style={styles.form}>
             <TextInput
-              label='Nama Lengkap'
+              label='Nama Depan'
               mode='outlined'
+              style={styles.input}
+              theme={{
+                roundness: 15,
+                colors: {
+                  primary: "#1976D2",
+                },
+              }}
+            />
+            <TextInput
+              label='Nama Belakang'
+              mode='outlined'
+              style={styles.input}
+              theme={{
+                roundness: 15,
+                colors: {
+                  primary: "#1976D2",
+                },
+              }}
+            />
+            <TextInput
+              label='Nama Suami'
+              mode='outlined'
+              style={styles.input}
+              theme={{
+                roundness: 15,
+                colors: {
+                  primary: "#1976D2",
+                },
+              }}
+            />
+            <TextInput
+              label='NIK'
+              mode='outlined'
+              keyboardType='number-pad'
               style={styles.input}
               theme={{
                 roundness: 15,
@@ -115,6 +151,7 @@ const RegisterScreen = () => {
           © 2025 KKNT Kayugeritan. ITS NU Pekalongan.
         </Text>
       </View>
+      <BottomNavigation />
     </View>
   );
 };

@@ -1,234 +1,467 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
   ScrollView,
   StyleSheet,
   Image,
-  StatusBar,
   Dimensions,
+  TouchableOpacity,
 } from "react-native";
 import {
-  Card,
-  Title,
-  Paragraph,
+  Modal,
+  Portal,
   Button,
-  Avatar,
+  TextInput,
+  List,
   IconButton,
   Surface,
-  Chip,
+  Avatar,
 } from "react-native-paper";
+import { LinearGradient } from "expo-linear-gradient";
+import Constants from "expo-constants";
+import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+// GANTI: gunakan DatePickerModal dari react-native-paper-dates
+import DateTimePicker from "@react-native-community/datetimepicker";
 
-const { width } = Dimensions.get("window");
+import SliderContent from "../../components/SliderContent";
+import AfterSlide from "../../components/ContentHomeScreen";
+import { RootStackParamList } from "../../types";
+
+type HomeScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  "Home"
+>;
+
+interface Child {
+  name: string;
+  age: string;
+  avatar: any;
+  tanggalLahir?: Date;
+}
 
 const HomeScreen = () => {
-  const menuItems = [
-    { icon: "shield-check", title: "Jadwal\nVaksin", color: "#4FC3F7" },
-    { icon: "chart-bar", title: "Grafik\nTumbuh", color: "#66BB6A" },
-    { icon: "puzzle", title: "Tahapan\nKembang", color: "#FFB74D" },
-    { icon: "information", title: "Info\nProduk", color: "#4DB6AC" },
-    { icon: "baby-face", title: "Resep\nMPASI", color: "#81C784" },
-    { icon: "book-open-variant", title: "Artikel", color: "#7986CB" },
+  const navigation = useNavigation<HomeScreenNavigationProp>();
+
+  // Dummy data anak
+  const [children, setChildren] = useState<Child[]>([
+    {
+      name: "Muhammad Abdul Aziz",
+      age: "7 tahun 0 bulan",
+      avatar: require("../../assets/img/baby.jpg"),
+    },
+  ]);
+
+  // Modal tambah anak
+  const [modalVisible, setModalVisible] = useState(false);
+  const [newChildName, setNewChildName] = useState("");
+  const [newChildAge, setNewChildAge] = useState("");
+  // allow undefined saat belum pilih
+  const [newChildDate, setNewChildDate] = useState<Date | undefined>(undefined);
+  const [openDatePicker, setOpenDatePicker] = useState(false);
+  const [datePickerMode, setDatePickerMode] = useState<"date" | "time">("date");
+
+  // Accordion kontak kader
+  const [expandedAccordion, setExpandedAccordion] = useState<string | null>(
+    null
+  );
+
+  const posKaderList = [
+    {
+      pos: "Pos 1",
+      namaPos: "Anggrek",
+      kader: [
+        { nama: "Bu Siti", kontak: "0812-3456-7890" },
+        { nama: "Bu Rina", kontak: "0813-1111-2222" },
+      ],
+    },
+    {
+      pos: "Pos 2",
+      namaPos: "Melati",
+      kader: [{ nama: "Bu Dewi", kontak: "0856-9876-5432" }],
+    },
+    {
+      pos: "Pos 3",
+      namaPos: "Mawar",
+      kader: [{ nama: "Bu Ani", kontak: "0821-1122-3344" }],
+    },
+    {
+      pos: "Pos 4",
+      namaPos: "Cempaka",
+      kader: [{ nama: "Bu Tini", kontak: "0822-5522-3344" }],
+    },
   ];
 
-  const serviceCards = [
+  const menuItems: Array<{
+    icon: string;
+    title: string;
+    color: string;
+    routeName: keyof RootStackParamList;
+  }> = [
     {
-      title: "Booking Vaksin",
-      icon: "calendar-plus",
-      badge: "PROMO",
-      badgeColor: "#FF5722",
+      icon: "calendar-month",
+      title: "Jadwal Posyandu",
+      color: "#F5A623",
+      routeName: "JadwalPosyandu",
     },
     {
-      title: "Chat Dokter",
-      icon: "chat-processing",
-      badge: null,
+      icon: "chart-line",
+      title: "Grafik Tumbuh",
+      color: "#7ED321",
+      routeName: "GrafikTumbuhKembang",
     },
     {
-      title: "Voucher Layanan",
-      icon: "ticket-percent",
-      badge: "BARU",
-      badgeColor: "#FF9800",
+      icon: "food-apple",
+      title: "Status Gizi",
+      color: "#BD10E0",
+      routeName: "StatusGizi",
     },
     {
-      title: "Parenthood Institute",
-      icon: "school",
-      badge: null,
+      icon: "clipboard-text-clock",
+      title: "Riwayat Pelayanan",
+      color: "#8B572A",
+      routeName: "RiwayatPelayanan",
+    },
+    {
+      icon: "book-open-variant",
+      title: "Edukasi Stunting",
+      color: "#417505",
+      routeName: "EdukasiStunting",
+    },
+    {
+      icon: "alert-circle-outline",
+      title: "Peringatan Stunting",
+      color: "#D0021B",
+      routeName: "PeringatanStunting",
     },
   ];
+
+  const handleNavigation = (routeName: keyof RootStackParamList) => {
+    try {
+      navigation.navigate({ name: routeName } as any);
+    } catch (error) {
+      console.warn(`Navigation to ${routeName} failed:`, error);
+    }
+  };
+
+  const handleAddChild = () => {
+    if (newChildName && newChildAge && newChildDate) {
+      setChildren([
+        ...children,
+        {
+          name: newChildName,
+          age: newChildAge,
+          avatar: require("../../assets/img/baby.jpg"),
+          tanggalLahir: newChildDate,
+        },
+      ]);
+      setNewChildName("");
+      setNewChildAge("");
+      setNewChildDate(undefined);
+      setModalVisible(false);
+    } else {
+      // opsional: beri notifikasi kalau data belum lengkap
+      console.warn("Lengkapi semua field sebelum menyimpan.");
+    }
+  };
 
   return (
-    <View style={styles.container}>
-      <StatusBar backgroundColor='#42A5F5' barStyle='light-content' />
-
-      {/* Header */}
-      <View style={styles.header}>
+    <View style={styles.safeArea}>
+      {/* Status bar background putih */}
+      <View style={styles.statusBarWhite} />
+      <LinearGradient
+        colors={["#50a9f1ff", "#085da8ff"]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={styles.header}>
         <View style={styles.headerTop}>
           <Text style={styles.greeting}>Hai Maryati</Text>
           <View style={styles.headerIcons}>
             <IconButton icon='bell' iconColor='white' size={20} />
-            <IconButton icon='image' iconColor='white' size={20} />
             <IconButton icon='account-circle' iconColor='white' size={20} />
           </View>
         </View>
 
         <Text style={styles.profileTitle}>Profil Anak</Text>
 
-        {/* Profile Section - Fixed Layout */}
+        {/* Container profil anak full width, slider hanya untuk card anak */}
         <View style={styles.profileContainer}>
-          {/* Main Profile Card */}
-          <View style={styles.mainProfileCard}>
-            <View style={styles.profileRow}>
-              <View style={styles.avatarCircle}>
-                <Text style={styles.avatarText}>A</Text>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ flex: 1 }}
+            contentContainerStyle={{ alignItems: "stretch", paddingBottom: 2 }}>
+            {children.map((child, idx) => (
+              <View
+                key={idx}
+                style={[
+                  styles.profileCardHorizontal,
+                  idx === children.length - 1 ? { marginRight: 24 } : {},
+                ]}>
+                <View style={styles.backgroundStrip} />
+                <Avatar.Image size={48} source={child.avatar} />
+                <View style={styles.textContainer}>
+                  <Text style={styles.childNameLeft}>{child.name}</Text>
+                  <Text style={styles.childAgeLeft}>{child.age}</Text>
+                </View>
               </View>
-              <View style={styles.profileTextContainer}>
-                <Text style={styles.childName}>Ahmad</Text>
-                <Text style={styles.childAge}>7 tahun 1 bulan</Text>
-              </View>
-              <IconButton
-                icon='chevron-right'
-                iconColor='#666'
-                size={24}
-                style={styles.chevronIcon}
-              />
-            </View>
-          </View>
-
-          {/* Add Profile Card */}
-          <View style={styles.addProfileCardContainer}>
+            ))}
+          </ScrollView>
+          {/* Tombol tambah profil anak tetap di luar slider, beri jarak kiri */}
+          <TouchableOpacity
+            style={[styles.addProfileCard, { marginLeft: 8 }]}
+            onPress={() => setModalVisible(true)}>
             <View style={styles.addIconCircle}>
-              <IconButton
-                icon='plus'
-                iconColor='white'
-                size={20}
-                style={styles.plusIcon}
-              />
+              <IconButton icon='plus' iconColor='white' size={20} />
             </View>
-            <Text style={styles.addText}>Tambah Profil{"\n"}Anak</Text>
-          </View>
+            <Text style={styles.addText}>Tambah Profil Anak</Text>
+          </TouchableOpacity>
         </View>
-      </View>
 
-      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Menu Grid */}
         <View style={styles.menuGrid}>
           {menuItems.map((item, index) => (
-            <Surface key={index} style={styles.menuItem}>
-              <IconButton
-                icon={item.icon}
-                iconColor={item.color}
-                size={28}
-                style={{ margin: 0 }}
-              />
-              <Text style={styles.menuText}>{item.title}</Text>
-            </Surface>
-          ))}
-        </View>
-
-        {/* Service Cards */}
-        <View style={styles.serviceGrid}>
-          {serviceCards.map((service, index) => (
-            <Card key={index} style={styles.serviceCard}>
-              <Card.Content style={styles.serviceContent}>
-                {service.badge && (
-                  <Chip
-                    style={[
-                      styles.badge,
-                      { backgroundColor: service.badgeColor },
-                    ]}
-                    textStyle={styles.badgeText}>
-                    {service.badge}
-                  </Chip>
-                )}
+            <TouchableOpacity
+              key={index}
+              style={styles.menuItem}
+              onPress={() => handleNavigation(item.routeName)}
+              activeOpacity={0.7}>
+              <Surface style={styles.menuIconWrapper}>
                 <IconButton
-                  icon={service.icon}
-                  iconColor='#42A5F5'
-                  size={32}
+                  icon={item.icon}
+                  iconColor={item.color}
+                  size={22}
                   style={{ margin: 0 }}
                 />
-                <Text style={styles.serviceTitle}>{service.title}</Text>
-              </Card.Content>
-            </Card>
+              </Surface>
+              <Text style={styles.menuLabel}>{item.title}</Text>
+            </TouchableOpacity>
           ))}
         </View>
+      </LinearGradient>
 
-        {/* Promotion Banner */}
-        <Card style={styles.promoBanner}>
-          <View style={styles.promoContent}>
-            <View style={styles.promoLeft}>
-              <View style={styles.promoHeader}>
-                <Text style={styles.primaKuText}>PrimaKu</Text>
-              </View>
-              <Text style={styles.promoTitle}>Vaksin PCV di PrimaKu!</Text>
-              <Text style={styles.promoSubtitle}>
-                Bayarnya Ringan,{"\n"}Lindungannya Panjang
-              </Text>
-              <Text style={styles.promoDescription}>
-                Bayar lebih hemat untuk perlindungan yang kuat
-              </Text>
-
-              <View style={styles.discountContainer}>
-                <Text style={styles.discountLabel}>DISKON</Text>
-                <Text style={styles.discountAmount}>100K</Text>
-                <Text style={styles.holidayOffer}>HOLIDAY 100</Text>
-              </View>
-
-              <Text style={styles.installmentText}>
-                Cicilan 0% tenor hingga 6 Bulan
-              </Text>
-
-              <Text style={styles.bookingText}>Booking Vaksin di PrimaKu!</Text>
-
-              <View style={styles.contactContainer}>
-                <IconButton
-                  icon='whatsapp'
-                  iconColor='#25D366'
-                  size={16}
-                  style={{ margin: 0, padding: 0 }}
-                />
-                <Text style={styles.contactNumber}>0877-8688-8817</Text>
-              </View>
-            </View>
-
-            <View style={styles.promoRight}>
-              <Image
-                source={{
-                  uri: "https://via.placeholder.com/120x150/E3F2FD/42A5F5?text=Family",
-                }}
-                style={styles.familyImage}
-                resizeMode='cover'
-              />
-            </View>
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={{ padding: 16 }}
+        showsVerticalScrollIndicator={false}>
+        {/* --- Papan Pengumuman dengan desain lebih menarik --- */}
+        <LinearGradient
+          colors={["#fceabb", "#f8b500"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.announcementCard}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              marginBottom: 8,
+            }}>
+            <Avatar.Icon
+              size={32}
+              icon='bullhorn'
+              style={{ backgroundColor: "#fffbe6", marginRight: 10 }}
+              color='#f8b500'
+            />
+            <Text style={styles.announcementTitle}>Pengumuman Posyandu</Text>
           </View>
-        </Card>
+          <Text style={styles.announcementText}>
+            📅 Jadwal Posyandu RW 02: 15 Agustus 2025 pukul 08.00 di Balai RW
+          </Text>
+          <Text style={styles.announcementText}>📍 Posyandu Anggrek</Text>
+        </LinearGradient>
 
-        {/* Bottom Section */}
-        <View style={styles.bottomSection}>
-          <Text style={styles.bottomTitle}>Nikmati Layanan Hemat!</Text>
-          <Button mode='text' textColor='#42A5F5'>
-            Lihat Semua
-          </Button>
+        {/* Kontak Kader dengan Accordion */}
+        <View style={{ marginVertical: 10 }}>
+          <Text
+            style={{
+              fontSize: 16,
+              fontWeight: "bold",
+              color: "#333",
+              marginBottom: 10,
+            }}>
+            📋 Nomor Kader Tiap Pos
+          </Text>
+          <List.Section>
+            {posKaderList.map((item, idx) => (
+              <List.Accordion
+                key={idx}
+                title={`${item.pos} - ${item.namaPos}`}
+                expanded={expandedAccordion === item.pos}
+                onPress={() =>
+                  setExpandedAccordion(
+                    expandedAccordion === item.pos ? null : item.pos
+                  )
+                }
+                left={(props) => (
+                  <List.Icon {...props} icon='account-group' color='#42A5F5' />
+                )}
+                style={{
+                  backgroundColor: "#fff",
+                  borderRadius: 10,
+                  marginBottom: 6,
+                  elevation: 2,
+                  height: 55,
+                }}
+                titleStyle={{ fontWeight: "bold", color: "#333" }}>
+                {item.kader.map((kader, i) => (
+                  <View
+                    key={i}
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      paddingLeft: 16,
+                      marginBottom: 4,
+                    }}>
+                    <Avatar.Icon
+                      size={24}
+                      icon='phone'
+                      style={{ backgroundColor: "#e3f2fd", marginRight: 8 }}
+                      color='#42A5F5'
+                    />
+                    <View>
+                      <Text
+                        style={{
+                          fontSize: 14,
+                          color: "#2e7d32",
+                          fontWeight: "bold",
+                        }}>
+                        {kader.kontak}
+                      </Text>
+                      <Text style={{ fontSize: 13, color: "#333" }}>
+                        {kader.nama}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </List.Accordion>
+            ))}
+          </List.Section>
+        </View>
+
+        <View style={{ marginVertical: 0 }}>
+          <SliderContent />
+        </View>
+
+        {/* Konten tambahan */}
+        <View style={{ marginTop: 26, marginBottom: -50, flex: 1 }}>
+          <AfterSlide />
+        </View>
+        <View style={styles.containerImageBottom}>
+          <Image
+            source={require("../../assets/bg.png")}
+            style={styles.imageBottom}
+          />
         </View>
       </ScrollView>
+
+      {/* Modal Tambah Profil Anak */}
+      <Portal>
+        <Modal
+          visible={modalVisible}
+          onDismiss={() => setModalVisible(false)}
+          contentContainerStyle={styles.modalContainer}>
+          <Text
+            style={{
+              fontSize: 18,
+              fontWeight: "bold",
+              marginBottom: 16,
+              textAlign: "center",
+            }}>
+            Tambah Profil Anak
+          </Text>
+          <TextInput
+            label='Nama Anak'
+            value={newChildName}
+            onChangeText={setNewChildName}
+            style={{ marginBottom: 12 }}
+            mode='outlined'
+          />
+          <TextInput
+            label='BB Lahir (kg)'
+            style={{ marginBottom: 12 }}
+            mode='outlined'
+          />
+          <TextInput
+            label='Lingkar Kepala (cm)'
+            style={{ marginBottom: 12 }}
+            mode='outlined'
+          />
+          <TextInput
+            label='Tempat Lahir'
+            value={newChildAge}
+            onChangeText={setNewChildAge}
+            style={{ marginBottom: 20 }}
+            mode='outlined'
+          />
+
+          <TouchableOpacity
+            onPress={() => setOpenDatePicker(true)}
+            style={{ marginBottom: 20 }}
+            activeOpacity={0.7}>
+            <TextInput
+              label='Tanggal Lahir'
+              value={
+                newChildDate ? newChildDate.toLocaleDateString("id-ID") : ""
+              }
+              editable={false}
+              pointerEvents='none'
+              mode='outlined'
+            />
+          </TouchableOpacity>
+
+          <Button
+            mode='contained'
+            onPress={handleAddChild}
+            style={{ marginBottom: 8 }}>
+            Simpan
+          </Button>
+          <Button onPress={() => setModalVisible(false)}>Batal</Button>
+        </Modal>
+      </Portal>
+
+      {/* DateTimePicker dipindah ke root agar tidak mengganggu layout modal */}
+      {openDatePicker && (
+        <DateTimePicker
+          value={newChildDate || new Date()}
+          mode={datePickerMode}
+          display='default'
+          onChange={(event, selectedDate) => {
+            setOpenDatePicker(false);
+            if (event.type === "set" && selectedDate) {
+              setNewChildDate(selectedDate);
+            }
+          }}
+          maximumDate={new Date()}
+        />
+      )}
     </View>
   );
 };
 
+export default HomeScreen;
+
+const { width } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: "#42A5F5",
+  },
+  statusBarWhite: {
+    height: Constants.statusBarHeight,
+    backgroundColor: "#fff",
+    width: "100%",
+    zIndex: 10,
   },
   header: {
-    backgroundColor: "#42A5F5",
-    paddingTop: 10,
     paddingBottom: 20,
+    paddingTop: 10,
   },
   headerTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 16,
+    marginBottom: 10,
     paddingHorizontal: 16,
   },
   greeting: {
@@ -240,257 +473,141 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   profileTitle: {
-    fontSize: 18,
+    fontSize: 16,
     color: "white",
-    marginBottom: 16,
-    fontWeight: "500",
+    fontWeight: "600",
     paddingHorizontal: 16,
+    marginBottom: 10,
   },
-
-  // Fixed Profile Section Styles
   profileContainer: {
     flexDirection: "row",
     paddingHorizontal: 16,
-    height: 100, // Fixed height
+    marginBottom: 16,
   },
-  mainProfileCard: {
-    flex: 2.5,
-    backgroundColor: "white",
-    borderRadius: 12,
-    marginRight: 8,
-    justifyContent: "center",
-  },
-  profileRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 16,
+  profileCardHorizontal: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+    position: "relative",
+    backgroundColor: "#fff",
     paddingVertical: 12,
-  },
-  avatarCircle: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: "#42A5F5",
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  avatarText: {
-    color: "white",
-    fontSize: 20,
-    fontWeight: "bold",
-  },
-  profileTextContainer: {
     flex: 1,
+    borderRadius: 12,
+    padding: 12,
+    marginRight: 8,
+    width: 230,
   },
-  childName: {
-    fontSize: 18,
-    fontWeight: "bold",
+  backgroundStrip: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 50,
+    backgroundColor: "#E3F2FD",
+    borderRadius: 15,
+  },
+  textContainer: {
+    marginTop: 8,
+    alignItems: "flex-start",
+  },
+  childNameLeft: {
+    fontSize: 15,
+    fontWeight: "600",
     color: "#333",
-    marginBottom: 2,
   },
-  childAge: {
-    fontSize: 14,
+  childAgeLeft: {
+    fontSize: 11,
     color: "#666",
   },
-  chevronIcon: {
-    margin: 0,
-  },
-
-  // Add Profile Card Styles
-  addProfileCardContainer: {
-    flex: 1,
+  addProfileCard: {
+    width: 100,
     backgroundColor: "white",
     borderRadius: 12,
-    marginLeft: 8,
     justifyContent: "center",
     alignItems: "center",
     paddingVertical: 12,
   },
   addIconCircle: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: "#42A5F5",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 8,
-  },
-  plusIcon: {
-    margin: 0,
+    marginBottom: 6,
   },
   addText: {
-    fontSize: 11,
+    fontSize: 12,
     color: "#666",
     textAlign: "center",
     lineHeight: 14,
-  },
-
-  // Rest of the styles remain the same
-  content: {
-    flex: 1,
-    padding: 16,
   },
   menuGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
-    marginBottom: 20,
+    paddingHorizontal: 8,
   },
   menuItem: {
-    width: (width - 48) / 3,
+    width: "16.66%",
     alignItems: "center",
-    padding: 16,
-    marginBottom: 12,
-    borderRadius: 12,
-    backgroundColor: "white",
+    marginVertical: 1,
+  },
+  menuIconWrapper: {
+    backgroundColor: "#fff",
+    borderRadius: 16,
+    padding: 10,
     elevation: 2,
-  },
-  menuText: {
-    fontSize: 12,
-    textAlign: "center",
-    marginTop: 8,
-    color: "#333",
-    lineHeight: 16,
-  },
-  serviceGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "space-between",
-    marginBottom: 20,
-  },
-  serviceCard: {
-    width: (width - 48) / 2,
-    marginBottom: 12,
-    borderRadius: 12,
-    backgroundColor: "white",
-    elevation: 2,
-  },
-  serviceContent: {
-    alignItems: "center",
-    padding: 16,
-    position: "relative",
-  },
-  badge: {
-    position: "absolute",
-    top: 8,
-    right: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-  },
-  badgeText: {
-    fontSize: 10,
-    color: "white",
-    fontWeight: "bold",
-  },
-  serviceTitle: {
-    fontSize: 14,
-    textAlign: "center",
-    marginTop: 8,
-    color: "#333",
-    fontWeight: "500",
-  },
-  promoBanner: {
-    marginBottom: 20,
-    borderRadius: 12,
-    backgroundColor: "#7B1FA2",
-    elevation: 4,
-  },
-  promoContent: {
-    flexDirection: "row",
-    padding: 16,
-  },
-  promoLeft: {
-    flex: 2,
-    paddingRight: 16,
-  },
-  promoHeader: {
-    marginBottom: 8,
-  },
-  primaKuText: {
-    color: "white",
-    fontSize: 16,
-    fontWeight: "bold",
-  },
-  promoTitle: {
-    color: "white",
-    fontSize: 14,
-    marginBottom: 4,
-  },
-  promoSubtitle: {
-    color: "white",
-    fontSize: 18,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  promoDescription: {
-    color: "white",
-    fontSize: 12,
-    marginBottom: 12,
-  },
-  discountContainer: {
-    backgroundColor: "white",
-    borderRadius: 8,
-    padding: 8,
-    marginBottom: 8,
-    alignSelf: "flex-start",
-  },
-  discountLabel: {
-    fontSize: 10,
-    color: "#7B1FA2",
-    fontWeight: "bold",
-  },
-  discountAmount: {
-    fontSize: 18,
-    color: "#7B1FA2",
-    fontWeight: "bold",
-  },
-  holidayOffer: {
-    fontSize: 10,
-    color: "#7B1FA2",
-    fontWeight: "bold",
-  },
-  installmentText: {
-    color: "white",
-    fontSize: 10,
-    marginBottom: 12,
-  },
-  bookingText: {
-    color: "white",
-    fontSize: 14,
-    fontWeight: "bold",
-    marginBottom: 8,
-  },
-  contactContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  contactNumber: {
-    color: "white",
-    fontSize: 12,
-    marginLeft: 4,
-  },
-  promoRight: {
-    flex: 1,
+    marginBottom: 3,
+    width: 40,
+    height: 40,
     justifyContent: "center",
     alignItems: "center",
   },
-  familyImage: {
-    width: 100,
-    height: 120,
-    borderRadius: 8,
+  menuLabel: {
+    marginTop: 2,
+    fontSize: 10,
+    textAlign: "center",
+    color: "#F5F5F5",
+    fontWeight: "600",
+    lineHeight: 10,
   },
-  bottomSection: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 20,
+  content: {
+    flex: 1,
+    backgroundColor: "#F5F5F5",
   },
-  bottomTitle: {
-    fontSize: 16,
+  announcementCard: {
+    backgroundColor: "#E3F2FD",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    elevation: 2,
+  },
+  announcementTitle: {
     fontWeight: "bold",
+    fontSize: 16,
+    marginBottom: 6,
+    color: "#0D47A1",
+  },
+  announcementText: {
+    fontSize: 14,
+    marginBottom: 4,
     color: "#333",
   },
+  modalContainer: {
+    backgroundColor: "white",
+    padding: 24,
+    margin: 24,
+    borderRadius: 16,
+    elevation: 6,
+  },
+  containerImageBottom: {
+    width: width,
+    marginHorizontal: -13,
+  },
+  imageBottom: {
+    height: 150,
+    resizeMode: "cover",
+    width: "100%",
+    marginBottom: 40,
+  },
 });
-
-export default HomeScreen;

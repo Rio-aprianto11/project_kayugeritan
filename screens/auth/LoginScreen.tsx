@@ -11,8 +11,10 @@ import {
 import { TextInput, Button, Text } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const LoginScreen = () => {
+  const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const [nomorWa, setNomorWa] = useState("");
   const [password, setPassword] = useState("");
@@ -108,6 +110,12 @@ const LoginScreen = () => {
           © 2025 KKNT Kayugeritan. ITS NU Pekalongan.
         </Text>
       </View>
+      <View
+        style={{
+          height: insets.bottom,
+          backgroundColor: "#000",
+        }}
+      />
     </View>
   );
 };

@@ -11,9 +11,11 @@ import {
 import { TextInput, Button, Text } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const LupaPassword = () => {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={styles.wrapper}>
@@ -75,6 +77,12 @@ const LupaPassword = () => {
           © 2025 KKNT Kayugeritan. ITS NU Pekalongan.
         </Text>
       </View>
+      <View
+        style={{
+          height: insets.bottom,
+          backgroundColor: "#000",
+        }}
+      />
     </View>
   );
 };
