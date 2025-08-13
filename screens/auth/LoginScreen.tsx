@@ -32,7 +32,6 @@ const LoginScreen = () => {
     <View style={styles.wrapper}>
       <KeyboardAvoidingView
         style={styles.contentWrapper}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
         keyboardVerticalOffset={80}>
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -129,7 +128,6 @@ const styles = StyleSheet.create({
   },
   contentWrapper: {
     flex: 1,
-    paddingTop: 25,
   },
   scrollContent: {
     padding: 20,

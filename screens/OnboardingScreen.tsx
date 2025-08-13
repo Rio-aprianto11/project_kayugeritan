@@ -18,19 +18,19 @@ const { width } = Dimensions.get("window");
 const slides = [
   {
     key: "1",
-    image: require("../assets/onboarding.jpg"),
+    image: require("../assets/tumbuhkembang.png"),
     title: "Pantau Tumbuh Kembang Anak",
     description: "Catat berat badan, tinggi badan, dan lainnya dengan mudah.",
   },
   {
     key: "2",
-    image: require("../assets/onboarding2.jpg"),
+    image: require("../assets/imunisasi.png"),
     title: "Jadwal Imunisasi Lengkap",
     description: "Ingatkan imunisasi tepat waktu untuk si kecil.",
   },
   {
     key: "3",
-    image: require("../assets/onboarding.jpg"),
+    image: require("../assets/parenting.png"),
     title: "Konsultasi Parenting",
     description: "Terhubung dengan tenaga profesional kapan saja.",
   },

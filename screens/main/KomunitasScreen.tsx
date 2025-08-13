@@ -12,7 +12,6 @@ import {
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconButton } from "react-native-paper";
-import Constants from "expo-constants";
 
 const { width } = Dimensions.get("window");
 
@@ -233,7 +232,7 @@ const KomunitasScreen = () => {
       behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <View style={styles.statusBarWhite} />
+          {/* StatusBar dihapus, gunakan dari App.tsx */}
           <LinearGradient
             colors={["#50a9f1ff", "#085da8ff"]}
             style={styles.headerGradient}>
@@ -284,12 +283,6 @@ const styles = StyleSheet.create({
     paddingBottom: 80,
   },
   header: {},
-  statusBarWhite: {
-    height: Constants.statusBarHeight,
-    backgroundColor: "#fff",
-    width: "100%",
-    zIndex: 10,
-  },
   headerGradient: {
     paddingHorizontal: 20,
     paddingVertical: 20,

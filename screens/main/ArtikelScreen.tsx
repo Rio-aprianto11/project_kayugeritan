@@ -9,14 +9,11 @@ import {
   FlatList,
   Image,
   TouchableOpacity,
-  StatusBar,
   Dimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconButton } from "react-native-paper";
-import Constants from "expo-constants";
-
 const { width } = Dimensions.get("window");
 
 type Article = {
@@ -35,9 +32,8 @@ const DATA: Article[] = [
   {
     id: "1",
     title: "Pentingnya Gizi Seimbang untuk Anak",
-    image: require("../../assets/img/baby.jpg"),
-    excerpt:
-      "Memahami nutrisi yang tepat untuk mendukung tumbuh kembang optimal anak Anda",
+    image: require("../../assets/img/Artikel/giziseimbang.png"),
+    excerpt: "Gizi seimbang sangat penting untuk tumbuh kembang optimal anak.",
     readTime: "5 min",
     category: "Nutrisi",
     content: `
@@ -66,7 +62,7 @@ const DATA: Article[] = [
   {
     id: "2",
     title: "Tips Mencegah Stunting Sejak Dini",
-    image: require("../../assets/img/baby.jpg"),
+    image: require("../../assets/img/Artikel/datastunting.png"),
     excerpt:
       "Langkah preventif yang efektif untuk mencegah stunting pada anak Indonesia",
     readTime: "7 min",
@@ -96,50 +92,6 @@ const DATA: Article[] = [
     author: "dr. Ahmad Pediatri",
     publishDate: "10 Januari 2024",
   },
-  {
-    id: "3",
-    title: "Menu MPASI Sehat dan Praktis",
-    image: require("../../assets/img/baby.jpg"),
-    excerpt:
-      "Resep MPASI bergizi tinggi yang mudah dibuat di rumah untuk si kecil",
-    readTime: "6 min",
-    category: "Resep",
-    content: `
-      Makanan Pendamping ASI (MPASI) adalah makanan pertama bayi selain ASI. Memulai MPASI yang tepat sangat penting untuk mendukung tumbuh kembang optimal.
-      
-      Prinsip MPASI yang baik:
-      
-      1. Tepat waktu: dimulai usia 6 bulan
-      2. Tepat jumlah: porsi sesuai usia
-      3. Tepat frekuensi: 2-3x sehari
-      4. Tepat cara: responsif feeding
-      5. Tepat kebersihan: higienis dalam penyajian
-      
-      Menu MPASI 6-8 bulan:
-      
-      - Bubur beras + sayuran + protein
-      - Puree buah tunggal (pisang, alpukat, pepaya)
-      - Bubur ayam kampung dengan wortel
-      - Tim saring ikan salmon dengan brokoli
-      
-      Menu MPASI 9-11 bulan:
-      
-      - Nasi tim dengan lauk lengkap
-      - Finger food: wortel rebus, brokoli kukus
-      - Bubur kacang hijau dengan santan
-      - Omelet sayur dengan keju
-      
-      Tips sukses MPASI:
-      - Perkenalkan satu jenis makanan baru setiap 3 hari
-      - Variasikan tekstur sesuai perkembangan anak
-      - Buat suasana makan yang menyenangkan
-      - Sabar menghadapi anak yang susah makan
-      
-      Dengan perencanaan yang baik, MPASI dapat menjadi pengalaman yang menyenangkan untuk anak dan orang tua.
-    `,
-    author: "Chef Maya Kuliner Bayi",
-    publishDate: "8 Januari 2024",
-  },
 ];
 
 type ArtikelScreenNavigationProp = NativeStackNavigationProp<
@@ -158,7 +110,7 @@ const ArtikelScreen: React.FC<ArtikelScreenProps> = ({ navigation }) => {
 
   const renderHeader = () => (
     <View style={styles.header}>
-      <View style={styles.statusBarWhite} />
+      {/* StatusBar dihapus, gunakan dari App.tsx */}
       <LinearGradient
         colors={["#50a9f1ff", "#085da8ff"]}
         style={styles.headerGradient}>
@@ -251,9 +203,7 @@ export const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
   const { article } = route.params;
 
   return (
-    <SafeAreaView style={styles.detailContainer} edges={["top"]}>
-      <StatusBar barStyle='dark-content' backgroundColor='#fff' />
-
+    <SafeAreaView style={styles.detailContainer} edges={[]}>
       {/* Header */}
       <View style={styles.detailHeader}>
         <IconButton
@@ -343,12 +293,6 @@ const styles = StyleSheet.create({
   },
   header: {
     // marginBottom dihilangkan agar header tidak menambah jarak vertikal berlebih
-  },
-  statusBarWhite: {
-    height: Constants.statusBarHeight,
-    backgroundColor: "#fff",
-    width: "100%",
-    zIndex: 10,
   },
   headerGradient: {
     paddingHorizontal: 20,

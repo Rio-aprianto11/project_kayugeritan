@@ -2,7 +2,6 @@ import React from "react";
 import { View, Text, StyleSheet, ScrollView, Dimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconButton, Card } from "react-native-paper";
-import Constants from "expo-constants";
 
 import BottomNavigation from "../../navigation/BottomNavigation";
 import BackButton from "../../navigation/BackButton";
@@ -29,7 +28,6 @@ export default function PeringatanStunting() {
       bgColor: "#FEF2F2",
       borderColor: "#FECACA",
       urgency: "Segera",
-      action: "Konsultasi dokter dalam 24 jam",
     },
     {
       id: 2,
@@ -41,7 +39,6 @@ export default function PeringatanStunting() {
       bgColor: "#FFFBEB",
       borderColor: "#FDE68A",
       urgency: "3 Hari",
-      action: "Kunjungi Puskesmas terdekat",
     },
     {
       id: 3,
@@ -53,7 +50,6 @@ export default function PeringatanStunting() {
       bgColor: "#FEF2F2",
       borderColor: "#FEE2E2",
       urgency: "1 Minggu",
-      action: "Konsultasi ahli gizi",
     },
   ];
 
@@ -179,26 +175,6 @@ export default function PeringatanStunting() {
       </LinearGradient>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Quick Stats */}
-        <Card style={styles.quickStatsCard}>
-          <View style={styles.quickStatsContent}>
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>3</Text>
-              <Text style={styles.statLabel}>Peringatan Aktif</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>7</Text>
-              <Text style={styles.statLabel}>Hari Tersisa</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statValue}>85%</Text>
-              <Text style={styles.statLabel}>Risiko Level</Text>
-            </View>
-          </View>
-        </Card>
-
         {/* Warning Alerts */}
         <View style={styles.alertsContainer}>
           <Text style={styles.sectionTitle}>Peringatan Aktif</Text>
@@ -231,15 +207,6 @@ export default function PeringatanStunting() {
                           style={[styles.alertLevel, { color: alert.color }]}>
                           {alert.level}
                         </Text>
-                        <View
-                          style={[
-                            styles.urgencyBadge,
-                            { backgroundColor: alert.color },
-                          ]}>
-                          <Text style={styles.urgencyText}>
-                            {alert.urgency}
-                          </Text>
-                        </View>
                       </View>
                       <Text style={styles.alertTitle}>{alert.title}</Text>
                     </View>
@@ -248,110 +215,17 @@ export default function PeringatanStunting() {
                     {alert.description}
                   </Text>
                   <View style={styles.alertAction}>
-                    <IconButton
-                      icon='chevron-right'
-                      iconColor={alert.color}
-                      size={20}
-                      style={styles.actionIcon}
-                    />
-                    <Text style={[styles.actionText, { color: alert.color }]}>
-                      {alert.action}
-                    </Text>
+                    <Text
+                      style={[
+                        styles.actionText,
+                        { color: alert.color },
+                      ]}></Text>
                   </View>
                 </View>
               </LinearGradient>
             </Card>
           ))}
         </View>
-
-        {/* Risk Factors */}
-        <View style={styles.riskFactorsContainer}>
-          <Text style={styles.sectionTitle}>Faktor Risiko</Text>
-          <Card style={styles.riskFactorsCard}>
-            <View style={styles.riskFactorsContent}>
-              {riskFactors.map((item, index) => (
-                <View key={index} style={styles.riskFactorItem}>
-                  <View style={styles.riskFactorLeft}>
-                    <View
-                      style={[
-                        styles.riskFactorIconContainer,
-                        { backgroundColor: getRiskBgColor(item.risk) },
-                      ]}>
-                      <IconButton
-                        icon={item.icon}
-                        iconColor={item.color}
-                        size={20}
-                        style={styles.riskFactorIcon}
-                      />
-                    </View>
-                    <View style={styles.riskFactorInfo}>
-                      <Text style={styles.riskFactorName}>{item.factor}</Text>
-                      <Text style={styles.riskFactorStatus}>
-                        Status: {item.status}
-                      </Text>
-                    </View>
-                  </View>
-                  <View
-                    style={[
-                      styles.riskBadgeSmall,
-                      { backgroundColor: `${item.color}15` },
-                    ]}>
-                    <Text
-                      style={[
-                        styles.riskBadgeSmallText,
-                        { color: item.color },
-                      ]}>
-                      {item.risk}
-                    </Text>
-                  </View>
-                </View>
-              ))}
-            </View>
-          </Card>
-        </View>
-
-        {/* Emergency Contacts */}
-        <LinearGradient
-          colors={["#FEF2F2", "#FEE2E2"]}
-          style={styles.emergencyCard}>
-          <View style={styles.emergencyHeader}>
-            <View style={styles.emergencyIconContainer}>
-              <IconButton
-                icon='phone-alert'
-                iconColor='#DC2626'
-                size={28}
-                style={styles.emergencyIcon}
-              />
-            </View>
-            <Text style={styles.emergencyTitle}>Kontak Darurat</Text>
-          </View>
-          <Text style={styles.emergencySubtitle}>
-            Hubungi segera jika kondisi anak memburuk
-          </Text>
-          <View style={styles.contactsList}>
-            {emergencyContacts.map((contact, index) => (
-              <Card key={index} style={styles.contactCard}>
-                <View style={styles.contactContent}>
-                  <View style={styles.contactIconContainer}>
-                    <IconButton
-                      icon={contact.icon}
-                      iconColor='#DC2626'
-                      size={20}
-                      style={styles.contactIcon}
-                    />
-                  </View>
-                  <View style={styles.contactInfo}>
-                    <Text style={styles.contactName}>{contact.name}</Text>
-                    <Text style={styles.contactPhone}>{contact.phone}</Text>
-                  </View>
-                  <View style={styles.contactType}>
-                    <Text style={styles.contactTypeText}>{contact.type}</Text>
-                  </View>
-                </View>
-              </Card>
-            ))}
-          </View>
-        </LinearGradient>
 
         {/* Next Steps */}
         <Card style={styles.nextStepsCard}>
@@ -403,7 +277,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
-    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingBottom: 40,
@@ -554,6 +427,7 @@ const styles = StyleSheet.create({
   },
   alertsContainer: {
     marginBottom: 24,
+    marginTop: 26,
   },
   alertCard: {
     borderRadius: 16,
@@ -602,11 +476,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textTransform: "uppercase",
   },
-  urgencyBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-  },
+
   urgencyText: {
     color: "white",
     fontSize: 10,

@@ -1,12 +1,15 @@
 {
   "expo": {
-    "name": "POSBUNDA",
+    "name": "Posbunda",
     "slug": "posbunda-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/favicon.png",
+    "icon": "./assets/posyandu.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "androidStatusBar": {
+      "hidden": true
+    },
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "cover",
@@ -20,10 +23,16 @@
         "foregroundImage": "./assets/splash.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.rio_aprianto.posbundaapp"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/posyandu.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3709488f-c388-4435-9fc8-ad900819f6fa"
+      }
     }
   }
 }

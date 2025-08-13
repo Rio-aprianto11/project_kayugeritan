@@ -17,9 +17,9 @@ type SliderItem = {
 };
 
 const sliderItems: SliderItem[] = [
-  { id: "1", image: require("../assets/banner-content/image1.jpg") },
-  { id: "2", image: require("../assets/banner-content/image2.jpg") },
-  { id: "3", image: require("../assets/banner-content/image3.jpg") },
+  { id: "1", image: require("../assets/banner-content/1.png") },
+  { id: "2", image: require("../assets/banner-content/2.png") },
+  { id: "3", image: require("../assets/banner-content/3.png") },
 ];
 
 export default function SliderContent(): React.ReactElement {
@@ -117,8 +117,8 @@ const styles = StyleSheet.create({
   image: {
     width: width * 0.9, // Gambar sedikit lebih kecil dari layar
     height: 180,
-    resizeMode: "cover",
-    borderRadius: 12,
+    resizeMode: "contain",
+    borderRadius: 15,
   },
   dotsContainer: {
     flexDirection: "row",

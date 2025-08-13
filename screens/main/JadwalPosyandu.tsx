@@ -2,7 +2,6 @@ import React from "react";
 import { View, FlatList, StyleSheet, Dimensions } from "react-native";
 import { Text, Card, IconButton, Surface } from "react-native-paper";
 import { LinearGradient } from "expo-linear-gradient";
-import Constants from "expo-constants";
 import { useNavigation } from "@react-navigation/native";
 import BackButton from "../../navigation/BackButton";
 
@@ -217,8 +216,6 @@ export default JadwalPosyandu;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f8fafc",
-    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingBottom: 40,

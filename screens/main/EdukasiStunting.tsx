@@ -2,7 +2,6 @@ import React from "react";
 import { View, Text, StyleSheet, ScrollView, Dimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconButton, Card } from "react-native-paper";
-import Constants from "expo-constants";
 
 import BottomNavigation from "../../navigation/BottomNavigation";
 import BackButton from "../../navigation/BackButton";
@@ -261,7 +260,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
-    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingBottom: 40,

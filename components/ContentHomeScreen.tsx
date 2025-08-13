@@ -11,7 +11,7 @@ import {
 const threads = [
   {
     id: "1",
-    nama: "Maryati",
+    nama: "Amii",
     role: "Pos 1",
     description:
       "MomDad punya keluhan, kekhawatiran anak saya kok susah banget kalau disuruh tidur di malam hari, apa yang harus dilakukan?",
@@ -44,21 +44,21 @@ const threads = [
 const articles = [
   {
     id: "1",
-    category: "Anak Kurus",
-    title: "Anak 'Kurus Sehat' & Kurang Gizi...",
-    image: require("../assets/img/baby.jpg"),
+    category: "Nutrisi",
+    title: "Pentingnya Gizi Seimbang untuk Anak...",
+    image: require("../assets/img/Artikel/giziseimbang.png"),
   },
   {
     id: "2",
-    category: "Memandikan Bayi",
-    title: "Hindari Lakukan 5 Hal saat Memandikan...",
-    image: require("../assets/img/baby.jpg"),
+    category: "Kesehatan",
+    title: "Tips Mencegah Stunting Sejak Dini...",
+    image: require("../assets/img/Artikel/datastunting.png"),
   },
   {
     id: "3",
-    category: "Meningkatkan Nafsu Makan",
-    title: "Hindari Lakukan 5 Hal saat meningkatkan nafsu makan...",
-    image: require("../assets/img/baby.jpg"),
+    category: "Kesehatan",
+    title: "Tips Mencegah Stunting Sejak Dini...",
+    image: require("../assets/img/Artikel/datastunting.png"),
   },
 ];
 
@@ -211,16 +211,15 @@ const styles = StyleSheet.create({
 
   badge: {
     alignSelf: "flex-start",
-    backgroundColor: "#E5F0FF",
+    backgroundColor: "#085da8ff",
     borderRadius: 12,
     paddingVertical: 4,
     paddingHorizontal: 10,
-    marginVertical: 10,
   },
   badgeText: {
     fontSize: 12,
-    color: "#3C7DFF",
-    fontWeight: "500",
+    color: "#fff",
+    fontWeight: "600",
   },
 
   threadDesc: {
@@ -259,11 +258,11 @@ const styles = StyleSheet.create({
   articleImage: {
     width: "100%",
     height: 150,
+    resizeMode: "contain",
   },
   articleTitle: {
     fontSize: 13,
     fontWeight: "500",
     padding: 10,
-    paddingTop: 4,
   },
 });

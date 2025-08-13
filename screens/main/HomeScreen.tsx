@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   Image,
   Dimensions,
   TouchableOpacity,
+  Animated,
 } from "react-native";
 import {
   Modal,
@@ -17,12 +18,12 @@ import {
   IconButton,
   Surface,
   Avatar,
+  Menu,
+  Divider,
 } from "react-native-paper";
 import { LinearGradient } from "expo-linear-gradient";
-import Constants from "expo-constants";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-// GANTI: gunakan DatePickerModal dari react-native-paper-dates
 import DateTimePicker from "@react-native-community/datetimepicker";
 
 import SliderContent from "../../components/SliderContent";
@@ -57,7 +58,6 @@ const HomeScreen = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [newChildName, setNewChildName] = useState("");
   const [newChildAge, setNewChildAge] = useState("");
-  // allow undefined saat belum pilih
   const [newChildDate, setNewChildDate] = useState<Date | undefined>(undefined);
   const [openDatePicker, setOpenDatePicker] = useState(false);
   const [datePickerMode, setDatePickerMode] = useState<"date" | "time">("date");
@@ -67,29 +67,53 @@ const HomeScreen = () => {
     null
   );
 
+  // Dropdown menu state
+  const [notifMenuVisible, setNotifMenuVisible] = useState(false);
+  const [profileMenuVisible, setProfileMenuVisible] = useState(false);
+
+  // Animasi scale untuk menu
+  const notifScale = useRef(new Animated.Value(0.8)).current;
+  const profileScale = useRef(new Animated.Value(0.8)).current;
+
+  useEffect(() => {
+    Animated.spring(notifScale, {
+      toValue: notifMenuVisible ? 1 : 0.8,
+      useNativeDriver: true,
+      friction: 6,
+    }).start();
+  }, [notifMenuVisible]);
+
+  useEffect(() => {
+    Animated.spring(profileScale, {
+      toValue: profileMenuVisible ? 1 : 0.8,
+      useNativeDriver: true,
+      friction: 6,
+    }).start();
+  }, [profileMenuVisible]);
+
   const posKaderList = [
     {
       pos: "Pos 1",
       namaPos: "Anggrek",
       kader: [
         { nama: "Bu Siti", kontak: "0812-3456-7890" },
-        { nama: "Bu Rina", kontak: "0813-1111-2222" },
+        { nama: "Bu Siti", kontak: "0813-1111-2222" },
       ],
     },
     {
       pos: "Pos 2",
       namaPos: "Melati",
-      kader: [{ nama: "Bu Dewi", kontak: "0856-9876-5432" }],
+      kader: [{ nama: "Bu Siti", kontak: "0856-9876-5432" }],
     },
     {
       pos: "Pos 3",
       namaPos: "Mawar",
-      kader: [{ nama: "Bu Ani", kontak: "0821-1122-3344" }],
+      kader: [{ nama: "Bu Siti", kontak: "0821-1122-3344" }],
     },
     {
       pos: "Pos 4",
       namaPos: "Cempaka",
-      kader: [{ nama: "Bu Tini", kontak: "0822-5522-3344" }],
+      kader: [{ nama: "Bu Siti", kontak: "0822-5522-3344" }],
     },
   ];
 
@@ -161,25 +185,154 @@ const HomeScreen = () => {
       setNewChildDate(undefined);
       setModalVisible(false);
     } else {
-      // opsional: beri notifikasi kalau data belum lengkap
       console.warn("Lengkapi semua field sebelum menyimpan.");
     }
   };
 
   return (
     <View style={styles.safeArea}>
-      {/* Status bar background putih */}
-      <View style={styles.statusBarWhite} />
       <LinearGradient
         colors={["#50a9f1ff", "#085da8ff"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.header}>
         <View style={styles.headerTop}>
-          <Text style={styles.greeting}>Hai Maryati</Text>
+          <Text style={styles.greeting}>Hai Rio</Text>
           <View style={styles.headerIcons}>
-            <IconButton icon='bell' iconColor='white' size={20} />
-            <IconButton icon='account-circle' iconColor='white' size={20} />
+            {/* Notifikasi Menu */}
+            <Menu
+              visible={notifMenuVisible}
+              onDismiss={() => setNotifMenuVisible(false)}
+              anchor={
+                <IconButton
+                  icon='bell'
+                  iconColor='white'
+                  size={20}
+                  onPress={() => setNotifMenuVisible(true)}
+                />
+              }
+              style={{ marginTop: 40 }} // posisi biar tidak tabrakan
+            >
+              <Animated.View style={{ transform: [{ scale: notifScale }] }}>
+                <View style={{ width: 260, paddingVertical: 4 }}>
+                  <Text
+                    style={{
+                      fontWeight: "bold",
+                      fontSize: 14,
+                      paddingHorizontal: 12,
+                      marginBottom: 4,
+                    }}>
+                    Notifikasi
+                  </Text>
+                  <Divider />
+                  {/* Item notifikasi */}
+                  {[
+                    {
+                      title: "Jadwal Posyandu",
+                      desc: "Besok pukul 08.00 di Balai RW",
+                      time: "1 jam lalu",
+                    },
+                    {
+                      title: "Jadwal Posyandu",
+                      desc: "Besok pukul 08.00 di Balai RW",
+                      time: "1 jam lalu",
+                    },
+                    {
+                      title: "Jadwal Posyandu",
+                      desc: "Besok pukul 08.00 di Balai RW",
+                      time: "1 jam lalu",
+                    },
+                  ].map((notif, idx) => (
+                    <TouchableOpacity
+                      key={idx}
+                      style={{
+                        paddingHorizontal: 12,
+                        paddingVertical: 8,
+                        borderBottomWidth: idx === 1 ? 0 : 0.5,
+                        borderBottomColor: "#eee",
+                      }}
+                      onPress={() => alert(`Buka: ${notif.title}`)}>
+                      <Text
+                        style={{
+                          fontSize: 13,
+                          fontWeight: "600",
+                          color: "#333",
+                        }}>
+                        {notif.title}
+                      </Text>
+                      <Text style={{ fontSize: 12, color: "#666" }}>
+                        {notif.desc}
+                      </Text>
+                      <Text
+                        style={{ fontSize: 10, color: "#999", marginTop: 2 }}>
+                        {notif.time}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </Animated.View>
+            </Menu>
+
+            {/* Profile Menu */}
+            <Menu
+              visible={profileMenuVisible}
+              onDismiss={() => setProfileMenuVisible(false)}
+              anchor={
+                <IconButton
+                  icon='account-circle'
+                  iconColor='white'
+                  size={20}
+                  onPress={() => setProfileMenuVisible(true)}
+                />
+              }
+              style={{ marginTop: 40 }}>
+              <Animated.View style={{ transform: [{ scale: profileScale }] }}>
+                <View style={{ width: 200, paddingVertical: 4 }}>
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate("Profil" as any)}
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      paddingHorizontal: 12,
+                      paddingVertical: 10,
+                    }}>
+                    <Avatar.Icon
+                      size={24}
+                      icon='account'
+                      style={{ backgroundColor: "#E3F2FD", marginRight: 8 }}
+                      color='#1976D2'
+                    />
+                    <Text style={{ fontSize: 13, fontWeight: "500" }}>
+                      Profil Saya
+                    </Text>
+                  </TouchableOpacity>
+                  <Divider />
+                  <TouchableOpacity
+                    onPress={() => alert("Keluar dari aplikasi")}
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      paddingHorizontal: 12,
+                      paddingVertical: 10,
+                    }}>
+                    <Avatar.Icon
+                      size={24}
+                      icon='logout'
+                      style={{ backgroundColor: "#FFEBEE", marginRight: 8 }}
+                      color='#E53935'
+                    />
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: "500",
+                        color: "#E53935",
+                      }}>
+                      Keluar
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </Animated.View>
+            </Menu>
           </View>
         </View>
 
@@ -446,12 +599,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: "#42A5F5",
-  },
-  statusBarWhite: {
-    height: Constants.statusBarHeight,
-    backgroundColor: "#fff",
-    width: "100%",
-    zIndex: 10,
   },
   header: {
     paddingBottom: 20,

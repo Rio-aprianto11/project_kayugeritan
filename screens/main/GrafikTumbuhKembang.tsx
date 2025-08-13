@@ -10,7 +10,6 @@ import {
 import { LineChart } from "react-native-chart-kit";
 import { LinearGradient } from "expo-linear-gradient";
 import { IconButton, Surface, Card } from "react-native-paper";
-import Constants from "expo-constants";
 
 import BottomNavigation from "../../navigation/BottomNavigation";
 import BackButton from "../../navigation/BackButton";
@@ -344,7 +343,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f8fafc",
-    paddingTop: Constants.statusBarHeight,
   },
   header: {
     paddingBottom: 32,
